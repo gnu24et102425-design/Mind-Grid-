@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>MindGrid</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&family=Orbitron:wght@700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+background:linear-gradient(-45deg,#0f2027,#203a43,#2c5364,#00c6ff);
+background-size:400% 400%;
+animation:bg 10s ease infinite;
+color:white;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.screen{
+display:none;
+height:100vh;
+width:100%;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+}
+
+.active{
+display:flex;
+}
+
+h1,h2{
+font-weight:800;
+margin-bottom:15px;
+}
+
+button{
+padding:12px 25px;
+margin:8px;
+border:none;
+border-radius:30px;
+background:#00c6ff;
+color:white;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#0072ff;
+transform:scale(1.05);
+}
+
+input{
+padding:12px;
+margin:10px;
+border-radius:25px;
+border:none;
+width:250px;
+text-align:center;
+}
+
+img.center-img{
+width:350px;
+margin:20px;
+border-radius:15px;
+box-shadow:0 0 20px rgba(255,255,255,0.4);
+}
+
+.dashboard button{
+width:200px;
+}
+
+.small-gap div{
+margin:4px 0;
+}
+
+.elephant{
+font-family: Elephant;
+font-size:20px;
+}
+
+table{
+border-collapse:collapse;
+background:white;
+color:black;
+margin-top:15px;
+}
+
+th,td{
+border:1px solid black;
+padding:8px 15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SCREEN 1 LOGO -->
+<div class="screen active" id="screen1">
+<img src="logooooooo.jpeg"class="center-img" >
+<h1><b>MindGrid Club</b></h1>
+
+<select id="tagline">
+<option>Empowering Young Minds</option>
+<option>Connect • Learn • Lead</option>
+<option>Think Beyond Limits</option>
+</select>
+
+<br>
+<button onclick="next(2)">Enter</button>
+</div>
+
+<!-- SCREEN 2 PUZZLE -->
+<div class="screen" id="screen2">
+<h1><b>Entry Puzzle</b></h1>
+<img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" class="center-img">
+<p>What is 5 + 3 ?</p>
+<input type="text" id="puzzle">
+<button onclick="checkPuzzle()">Submit</button>
+</div>
+
+<!-- SCREEN 3 LOGIN -->
+<div class="screen" id="screen3">
+<h1><b>Login / Signup</b></h1>
+<img src="https://cdn-icons-png.flaticon.com/512/747/747376.png" class="center-img">
+<input type="text" placeholder="Username">
+<input type="password" placeholder="Password">
+<br>
+<button onclick="next(4)">Login</button>
+<button onclick="next(4)">Signup</button>
+</div>
+
+<!-- SCREEN 4 DASHBOARD -->
+<div class="screen dashboard" id="screen4">
+<h1><b>Dashboard</b></h1>
+<img src="https://cdn-icons-png.flaticon.com/512/906/906334.png" class="center-img">
+
+<button onclick="next(5)">Office Barriers</button>
+<button onclick="next(6)">Assignments</button>
+<button onclick="next(7)">Timetable</button>
+<button onclick="next(8)">About</button>
+<button onclick="next(9)">Listening Skills</button>
+<button onclick="next(10)">Settings</button>
+</div>
+
+<!-- OFFICE BARRIERS -->
+<div class="screen elephant" id="screen5">
+<h2><b>Office Barriers</b></h2>
+<img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" class="center-img">
+<p>Yadagiri - President</p>
+<p>Madhulika - Vice President</p>
+<p>Vyshnavi - Secretary</p>
+<p>Sreeja - Skill lead</p>
+<p>Hasini Reddy - Communication Skills Lead</p>
+<p>Ashley Reddy - Project Coordinator</p>
+<p>Felin Treesa - Treasure</p>
+<button onclick="next(4)">Back</button>
+</div>
+
+<!-- ASSIGNMENTS -->
+<div class="screen elephant small-gap" id="screen6">
+<h2><b>Assignments</b></h2>
+<img src="https://cdn-icons-png.flaticon.com/512/2991/2991110.png" class="center-img">
+<div>Assignment 1</div>
+<div>Assignment 2</div>
+<div>Assignment 3</div>
+<div>Assignment 4</div>
+<div>Assignment 5</div>
+<button onclick="next(4)">Back</button>
+</div>
+
+<!-- TIMETABLE -->
+<div class="screen" id="screen7">
+<h2><b>Time Table</b></h2>
+<img src="https://cdn-icons-png.flaticon.com/512/2921/2921222.png" class="center-img">
+
+<table>
+<tr><th>Day</th><th>Activity</th></tr>
+<tr><td>Monday</td><td>Listening Skills</td></tr>
+<tr><td>Tuesday</td><td>Assignments</td></tr>
+<tr><td>Wednesday</td><td>Communication Practice</td></tr>
+<tr><td>Thursday</td><td>Project Work</td></tr>
+<tr><td>Friday</td><td>Leadership Training</td></tr>
+</table>
+
+<button onclick="next(4)">Back</button>
+</div>
+
+<!-- ABOUT -->
+<div class="screen" id="screen8">
+<h2><b>About MindGrid</b></h2>
+<img src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" class="center-img">
+<p>MindGrid Club is a platform designed to enhance leadership, communication, listening and professional skills among students.</p>
+<button onclick="next(4)">Back</button>
+</div>
+
+<!-- LISTENING SKILLS -->
+<div class="screen" id="screen9">
+<h2><b>Listening Skills</b></h2>
+<img src="https://cdn-icons-png.flaticon.com/512/3062/3062634.png" class="center-img">
+<p>Interactive listening practice exercises.</p>
+<p>Resources for improving listening.</p>
+<p>Explanation of listening concepts.</p>
+<p>Lesson or learning unit on listening skills.</p>
+<button onclick="next(4)">Back</button>
+</div>
+
+<!-- SETTINGS -->
+<div class="screen" id="screen10">
+<h2><b>Settings</b></h2>
+<img src="https://cdn-icons-png.flaticon.com/512/2099/2099058.png" class="center-img">
+<p>Profile Settings</p>
+<p>Change Password</p>
+<p>Theme Options</p>
+<p>Notification Settings</p>
+<button onclick="next(4)">Back</button>
+</div>
+
+<script>
+function next(n){
+document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+document.getElementById('screen'+n).classList.add('active');
+}
+
+function checkPuzzle(){
+var ans=document.getElementById('puzzle').value;
+if(ans==8){
+next(3);
+}else{
+alert("Wrong Answer!");
+}
+}
+</script>
+
+</body>
+</html>
